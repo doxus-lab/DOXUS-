@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fideicomisos | DOXUS · Estructuración y Reestructuración de Fideicomisos</title>
+  <meta name="description" content="Tipos de fideicomiso que DOXUS estructura y reestructura: garantía, administración, desarrollo inmobiliario, fuente de pago, traslativo de dominio, zona restringida, sucesorio, patrimonial, de acciones y de inversión.">
+  <meta property="og:title" content="Fideicomisos | DOXUS">
+  <meta property="og:description" content="Estructuramos fideicomisos operables y reestructuramos los que no operan con agilidad.">
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Geometric UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            doxusBlue: '#262a36',
+            doxusBlueHover: '#1a1d26',
+            doxusYellow: '#ffbc06',
+            pageBg: '#ffffff',
+            techGray: '#f8f9fa',
+            structBorder: '#e9ecef',
+            textMain: '#1f2937',
+            textMuted: '#6b7280',
+            textDarkMuted: '#9ca3af',
+            alertRed: '#dc2626',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          transitionTimingFunction: {
+            'editorial': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Editorial Styling */
+    body {
+      background-color: #ffffff;
+      color: #1f2937;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Smooth Accordion Grid Technique (Zero layout jumps, ultra-responsive on mobile & desktop) */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item[data-open="true"] .accordion-inner {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.06s;
+    }
+
+    /* Plus / Cross Icon Micro-rotation */
+    .accordion-icon-v {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transform-origin: center;
+    }
+
+    .accordion-item[data-open="true"] .accordion-icon-v {
+      transform: rotate(90deg);
+      opacity: 0;
+    }
+
+    .accordion-icon-wrap {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .accordion-item[data-open="true"] .accordion-icon-wrap {
+      background-color: #262a36;
+      border-color: #262a36;
+      color: #ffbc06;
+    }
+
+    /* Subtle Card Elevation on Hover & Open */
+    .accordion-item {
+      transition: border-color 0.3s ease, box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+
+    .accordion-item:hover {
+      border-color: #cbd5e1;
+    }
+
+    .accordion-item[data-open="true"] {
+      border-color: #ffbc06;
+      background-color: #ffffff;
+      box-shadow: 0 12px 32px -12px rgba(38, 42, 54, 0.09);
+    }
+
+    /* Modal Backdrop & Dialog Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-visible .modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Subtle Architectural Grid Background for Dark Hero */
+    .bg-hero-grid {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Subtle Scroll Reveal Animations for Card Groups */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.3s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal-card.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-pageBg text-textMain selection:bg-doxusYellow selection:text-black">
+
+  <header class="sticky top-0 z-40 w-full bg-doxusBlue/95 backdrop-blur-md border-b-2 border-doxusYellow">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="../" class="flex items-center gap-3.5">
+        <img src="../logo-doxus-blanco.png" alt="DOXUS" class="h-10 sm:h-11 w-auto object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <span style="display:none;" class="font-serif text-2xl font-semibold tracking-[0.14em] text-white">DOXUS</span>
+      </a>
+      <div class="flex items-center gap-5">
+        <a href="../" class="hidden sm:inline text-sm text-white/85 hover:text-doxusYellow transition-colors">&larr; Inicio</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdGD9s58mmNxodQFg9uzfI-VmKvtAneTs-K3AKgS_67w3OtUA/viewform" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 text-xs sm:text-[13px] font-semibold tracking-wide text-black bg-doxusYellow hover:bg-[#e5a800] rounded-md transition-colors">
+          Solicitar Dictamen Inicial
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="relative overflow-hidden bg-doxusBlue bg-hero-grid">
+      <div class="absolute inset-0 bg-gradient-to-b from-doxusBlue/20 via-transparent to-doxusBlue/90 pointer-events-none"></div>
+      <div class="relative max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-20" data-reveal-group>
+        <div class="reveal-card inline-flex items-center gap-2.5 mb-6">
+          <span class="w-6 h-[2px] bg-doxusYellow"></span>
+          <span class="text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-doxusYellow">Fideicomisos</span>
+        </div>
+        <h1 class="reveal-card font-serif text-4xl sm:text-5xl lg:text-[56px] font-medium text-white tracking-[-0.015em] leading-[1.08] max-w-4xl">
+          Estructuramos fideicomisos operables. Reestructuramos los que no operan con agilidad.
+        </h1>
+        <p class="reveal-card mt-6 text-base sm:text-lg text-textDarkMuted font-light leading-relaxed max-w-2xl">
+          Un fideicomiso debe poder ejecutarse, no solo firmarse. Estos son los tipos que trabajamos, para qué sirve cada uno y cuándo conviene revisarlo.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-techGray border-b border-structBorder">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-reveal-group>
+          <div class="reveal-card p-6 sm:p-7 bg-doxusBlue rounded-lg border-t-2 border-doxusYellow">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-doxusYellow">Fideicomisos nuevos</span>
+            <h2 class="font-serif text-2xl sm:text-[28px] font-semibold text-white mt-2 leading-snug">Estructuración</h2>
+            <p class="text-sm text-white/75 mt-3 leading-relaxed">Definimos partes, patrimonio, fines, instrucciones, comité técnico, reglas de salida y extinción. Redactamos conforme a los criterios con los que la fiduciaria dictamina, para que cada parte sepa qué le toca y cuándo.</p>
+          </div>
+          <div class="reveal-card p-6 sm:p-7 bg-pageBg rounded-lg border border-structBorder border-t-2 border-t-doxusYellow">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-doxusBlue">Fideicomisos vigentes</span>
+            <h2 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue mt-2 leading-snug">Reestructuración</h2>
+            <p class="text-sm text-textMain mt-3 leading-relaxed">Revisamos el contrato y su historial de operación, explicamos con claridad por qué se traba y proponemos el convenio modificatorio. Lo negociamos con las partes y la fiduciaria hasta su firma.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-24 bg-pageBg">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="mb-8">
+          <div class="inline-flex items-center gap-2 mb-2.5">
+            <span class="w-2 h-2 bg-doxusYellow"></span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-doxusBlue">Tipos de fideicomiso</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-doxusBlue">Qué fideicomiso necesita su operación</h2>
+          <div class="mt-5 flex flex-wrap gap-2"><a href="#garantia" class="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-structBorder text-doxusBlue hover:border-doxusYellow transition-colors">Garantía</a><a href="#administracion" class="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-structBorder text-doxusBlue hover:border-doxusYellow transition-colors">Administración</a><a href="#inmobiliario" class="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-structBorder text-doxusBlue hover:border-doxusYellow transition-colors">Inmobiliario o de Desarrollo</a><a href="#fuente-de-pago" class="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-structBorder text-doxusBlue hover:border-doxusYellow transition-colors">Fuente de Pago</a><a href="#traslativo" class="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-structBorder text-doxusBlue hover:border-doxusYellow transition-colors">Traslativo de Dominio</a><a href="#zona-restringida" class="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-structBorder text-doxusBlue hover:border-doxusYellow transition-colors">Zona Restringida</a><a href="#sucesorio" class="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-structBorder text-doxusBlue hover:border-doxusYellow transition-colors">Testamentario o Sucesorio</a><a href="#patrimonial" class="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-structBorder text-doxusBlue hover:border-doxusYellow transition-colors">Patrimonial o Familiar</a><a href="#acciones" class="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-structBorder text-doxusBlue hover:border-doxusYellow transition-colors">De Acciones o Empresarial</a><a href="#inversion" class="px-3 py-1.5 text-xs font-medium rounded-full bg-white border border-structBorder text-doxusBlue hover:border-doxusYellow transition-colors">De Inversión o Capital</a></div>
+        </div>
+        <div class="space-y-4" data-reveal-group>
+        <article id="garantia" class="reveal-card scroll-mt-28 bg-pageBg border border-structBorder rounded-lg overflow-hidden">
+          <div class="px-5 py-5 sm:px-7 sm:py-6 flex items-start gap-4 sm:gap-6 border-b border-structBorder bg-techGray/60">
+            <span class="px-2.5 py-1 rounded bg-white border border-structBorder font-serif text-base sm:text-lg text-doxusBlue font-semibold shrink-0">01</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue leading-snug">Fideicomiso de Garantía</h3>
+              <p class="text-sm sm:text-[15px] text-textMain mt-2 leading-relaxed max-w-3xl">Respalda el cumplimiento de un crédito u otra obligación con bienes que se aportan al fideicomiso. Si la obligación se cumple, los bienes regresan; si no, la fiduciaria sigue el procedimiento pactado.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-5 py-5 sm:px-7 md:border-r border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Quién lo usa</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Acreditados y acreedores, desarrolladores que financian un proyecto, empresas que garantizan créditos con inmuebles.</p>
+            </div>
+            <div class="px-5 py-5 sm:px-7 border-t md:border-t-0 border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Señales de que hay que reestructurarlo</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Procedimiento de ejecución poco claro, acreedores que cambiaron por cesión del crédito o bienes que ya no corresponden a la deuda.</p>
+            </div>
+          </div>
+        </article>
+        <article id="administracion" class="reveal-card scroll-mt-28 bg-pageBg border border-structBorder rounded-lg overflow-hidden">
+          <div class="px-5 py-5 sm:px-7 sm:py-6 flex items-start gap-4 sm:gap-6 border-b border-structBorder bg-techGray/60">
+            <span class="px-2.5 py-1 rounded bg-white border border-structBorder font-serif text-base sm:text-lg text-doxusBlue font-semibold shrink-0">02</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue leading-snug">Fideicomiso de Administración</h3>
+              <p class="text-sm sm:text-[15px] text-textMain mt-2 leading-relaxed max-w-3xl">La fiduciaria administra bienes o recursos y los aplica conforme a instrucciones precisas: cobros, pagos, inversiones o entregas a beneficiarios.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-5 py-5 sm:px-7 md:border-r border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Quién lo usa</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Empresas, asociaciones, condominios y grupos de inversionistas que necesitan un tercero neutral que ejecute.</p>
+            </div>
+            <div class="px-5 py-5 sm:px-7 border-t md:border-t-0 border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Señales de que hay que reestructurarlo</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Instrucciones abiertas que la fiduciaria no puede ejecutar sin consultas, o responsables que ya no están.</p>
+            </div>
+          </div>
+        </article>
+        <article id="inmobiliario" class="reveal-card scroll-mt-28 bg-pageBg border border-structBorder rounded-lg overflow-hidden">
+          <div class="px-5 py-5 sm:px-7 sm:py-6 flex items-start gap-4 sm:gap-6 border-b border-structBorder bg-techGray/60">
+            <span class="px-2.5 py-1 rounded bg-white border border-structBorder font-serif text-base sm:text-lg text-doxusBlue font-semibold shrink-0">03</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue leading-snug">Fideicomiso de Inmobiliario o de Desarrollo</h3>
+              <p class="text-sm sm:text-[15px] text-textMain mt-2 leading-relaxed max-w-3xl">Ordena un proyecto inmobiliario completo: aportación del terreno, preventas, recepción de recursos, liberación por avance de obra y escrituración a compradores.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-5 py-5 sm:px-7 md:border-r border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Quién lo usa</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Desarrolladores, aportantes de tierra, inversionistas y compradores en preventa.</p>
+            </div>
+            <div class="px-5 py-5 sm:px-7 border-t md:border-t-0 border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Señales de que hay que reestructurarlo</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Liberaciones de recursos detenidas, comité técnico que no logra sesionar, cambios en el proyecto que el contrato no previó.</p>
+            </div>
+          </div>
+        </article>
+        <article id="fuente-de-pago" class="reveal-card scroll-mt-28 bg-pageBg border border-structBorder rounded-lg overflow-hidden">
+          <div class="px-5 py-5 sm:px-7 sm:py-6 flex items-start gap-4 sm:gap-6 border-b border-structBorder bg-techGray/60">
+            <span class="px-2.5 py-1 rounded bg-white border border-structBorder font-serif text-base sm:text-lg text-doxusBlue font-semibold shrink-0">04</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue leading-snug">Fideicomiso de Fuente de Pago</h3>
+              <p class="text-sm sm:text-[15px] text-textMain mt-2 leading-relaxed max-w-3xl">Destina flujos o ingresos específicos (rentas, cobranza, derechos de cobro) al pago ordenado de una o varias obligaciones.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-5 py-5 sm:px-7 md:border-r border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Quién lo usa</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Empresas con flujos recurrentes, acreedores y proveedores de largo plazo.</p>
+            </div>
+            <div class="px-5 py-5 sm:px-7 border-t md:border-t-0 border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Señales de que hay que reestructurarlo</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Prelación de pagos confusa, flujos que ya no llegan a la cuenta del fideicomiso o acreedores nuevos sin reglas.</p>
+            </div>
+          </div>
+        </article>
+        <article id="traslativo" class="reveal-card scroll-mt-28 bg-pageBg border border-structBorder rounded-lg overflow-hidden">
+          <div class="px-5 py-5 sm:px-7 sm:py-6 flex items-start gap-4 sm:gap-6 border-b border-structBorder bg-techGray/60">
+            <span class="px-2.5 py-1 rounded bg-white border border-structBorder font-serif text-base sm:text-lg text-doxusBlue font-semibold shrink-0">05</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue leading-snug">Fideicomiso de Traslativo de Dominio</h3>
+              <p class="text-sm sm:text-[15px] text-textMain mt-2 leading-relaxed max-w-3xl">Transmite la propiedad de un inmueble de forma ordenada y sujeta a condiciones, por ejemplo, conforme se paga el precio.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-5 py-5 sm:px-7 md:border-r border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Quién lo usa</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Vendedores y compradores en operaciones a plazo, propietarios que transmiten bienes a familiares o socios.</p>
+            </div>
+            <div class="px-5 py-5 sm:px-7 border-t md:border-t-0 border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Señales de que hay que reestructurarlo</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Condiciones de transmisión cumplidas pero sin instrucción clara de escrituración, o plazos vencidos.</p>
+            </div>
+          </div>
+        </article>
+        <article id="zona-restringida" class="reveal-card scroll-mt-28 bg-pageBg border border-structBorder rounded-lg overflow-hidden">
+          <div class="px-5 py-5 sm:px-7 sm:py-6 flex items-start gap-4 sm:gap-6 border-b border-structBorder bg-techGray/60">
+            <span class="px-2.5 py-1 rounded bg-white border border-structBorder font-serif text-base sm:text-lg text-doxusBlue font-semibold shrink-0">06</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue leading-snug">Fideicomiso de Zona Restringida</h3>
+              <p class="text-sm sm:text-[15px] text-textMain mt-2 leading-relaxed max-w-3xl">Permite a personas o empresas extranjeras usar y aprovechar inmuebles ubicados en la franja de 100 km en fronteras y 50 km en costas, con el permiso que exige la ley.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-5 py-5 sm:px-7 md:border-r border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Quién lo usa</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Compradores extranjeros de vivienda o inversión en costas y fronteras, y desarrolladores que venden a ese mercado.</p>
+            </div>
+            <div class="px-5 py-5 sm:px-7 border-t md:border-t-0 border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Señales de que hay que reestructurarlo</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Plazo por vencer, beneficiarios sustitutos no designados o cesiones de derechos sin formalizar.</p>
+            </div>
+          </div>
+        </article>
+        <article id="sucesorio" class="reveal-card scroll-mt-28 bg-pageBg border border-structBorder rounded-lg overflow-hidden">
+          <div class="px-5 py-5 sm:px-7 sm:py-6 flex items-start gap-4 sm:gap-6 border-b border-structBorder bg-techGray/60">
+            <span class="px-2.5 py-1 rounded bg-white border border-structBorder font-serif text-base sm:text-lg text-doxusBlue font-semibold shrink-0">07</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue leading-snug">Fideicomiso de Testamentario o Sucesorio</h3>
+              <p class="text-sm sm:text-[15px] text-textMain mt-2 leading-relaxed max-w-3xl">Define cómo, cuándo y a quién se transmiten los bienes, sin depender por completo de un juicio sucesorio.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-5 py-5 sm:px-7 md:border-r border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Quién lo usa</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Personas y familias que quieren ordenar su sucesión con reglas claras.</p>
+            </div>
+            <div class="px-5 py-5 sm:px-7 border-t md:border-t-0 border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Señales de que hay que reestructurarlo</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Beneficiarios que cambiaron, bienes nuevos fuera del fideicomiso o reglas que generan conflicto entre herederos.</p>
+            </div>
+          </div>
+        </article>
+        <article id="patrimonial" class="reveal-card scroll-mt-28 bg-pageBg border border-structBorder rounded-lg overflow-hidden">
+          <div class="px-5 py-5 sm:px-7 sm:py-6 flex items-start gap-4 sm:gap-6 border-b border-structBorder bg-techGray/60">
+            <span class="px-2.5 py-1 rounded bg-white border border-structBorder font-serif text-base sm:text-lg text-doxusBlue font-semibold shrink-0">08</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue leading-snug">Fideicomiso de Patrimonial o Familiar</h3>
+              <p class="text-sm sm:text-[15px] text-textMain mt-2 leading-relaxed max-w-3xl">Ordena el patrimonio de una familia: quién administra, cómo se usan los bienes y qué reglas aplican entre generaciones.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-5 py-5 sm:px-7 md:border-r border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Quién lo usa</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Familias empresarias y personas con patrimonio inmobiliario relevante.</p>
+            </div>
+            <div class="px-5 py-5 sm:px-7 border-t md:border-t-0 border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Señales de que hay que reestructurarlo</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Decisiones que nadie puede tomar, gastos sin regla clara o una generación nueva que no está prevista.</p>
+            </div>
+          </div>
+        </article>
+        <article id="acciones" class="reveal-card scroll-mt-28 bg-pageBg border border-structBorder rounded-lg overflow-hidden">
+          <div class="px-5 py-5 sm:px-7 sm:py-6 flex items-start gap-4 sm:gap-6 border-b border-structBorder bg-techGray/60">
+            <span class="px-2.5 py-1 rounded bg-white border border-structBorder font-serif text-base sm:text-lg text-doxusBlue font-semibold shrink-0">09</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue leading-snug">Fideicomiso de De Acciones o Empresarial</h3>
+              <p class="text-sm sm:text-[15px] text-textMain mt-2 leading-relaxed max-w-3xl">Agrupa acciones o partes sociales para ordenar el control, el sentido del voto y el gobierno de una sociedad entre socios.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-5 py-5 sm:px-7 md:border-r border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Quién lo usa</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Socios fundadores, familias empresarias e inversionistas que entran a una empresa.</p>
+            </div>
+            <div class="px-5 py-5 sm:px-7 border-t md:border-t-0 border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Señales de que hay que reestructurarlo</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Instrucciones de voto que no reflejan los acuerdos actuales o socios que salieron sin regla de salida.</p>
+            </div>
+          </div>
+        </article>
+        <article id="inversion" class="reveal-card scroll-mt-28 bg-pageBg border border-structBorder rounded-lg overflow-hidden">
+          <div class="px-5 py-5 sm:px-7 sm:py-6 flex items-start gap-4 sm:gap-6 border-b border-structBorder bg-techGray/60">
+            <span class="px-2.5 py-1 rounded bg-white border border-structBorder font-serif text-base sm:text-lg text-doxusBlue font-semibold shrink-0">10</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-[28px] font-semibold text-doxusBlue leading-snug">Fideicomiso de De Inversión o Capital</h3>
+              <p class="text-sm sm:text-[15px] text-textMain mt-2 leading-relaxed max-w-3xl">Articula a aportantes de tierra, inversionistas y operador con reglas de aportación, retorno, distribución y salida.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-5 py-5 sm:px-7 md:border-r border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Quién lo usa</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Inversionistas, propietarios de terrenos y operadores de proyectos.</p>
+            </div>
+            <div class="px-5 py-5 sm:px-7 border-t md:border-t-0 border-structBorder">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-doxusBlue">Señales de que hay que reestructurarlo</p>
+              <p class="text-sm text-textMuted mt-1.5 leading-relaxed">Distribuciones detenidas, aportaciones incumplidas o falta de reglas para la salida de un inversionista.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 sm:py-28 bg-techGray border-t border-structBorder">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-doxusBlue leading-[1.14] max-w-2xl mx-auto">¿No sabe cuál necesita o el suyo ya no opera?</h2>
+        <p class="mt-4 text-sm sm:text-base text-textMuted max-w-xl mx-auto">Empiece con un Dictamen Inicial: revisamos su caso y le decimos con criterio claro qué conviene.</p>
+        <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdGD9s58mmNxodQFg9uzfI-VmKvtAneTs-K3AKgS_67w3OtUA/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 text-sm font-semibold tracking-wide text-black bg-doxusYellow hover:bg-[#e5a800] rounded-md transition-colors">Solicitar Dictamen Inicial</a>
+          <a href="https://wa.me/523330114017?text=Hola%20DOXUS%2C%20me%20interesa%20estructurar%20o%20reestructurar%20un%20fideicomiso." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-sm font-medium tracking-wide text-white bg-doxusBlue hover:bg-doxusBlueHover rounded-md transition-colors"><svg class="w-4 h-4 text-doxusYellow shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+            </svg> WhatsApp Directo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- =========================================================
+       FOOTER INSTITUCIONAL (DOXUS + AFILIACIÓN COPARMEX JALISCO)
+  ========================================================== -->
+  <footer class="bg-doxusBlue text-white border-t-2 border-doxusYellow">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+        <!-- Marca DOXUS -->
+        <div class="flex items-center gap-3.5">
+          <img 
+            src="../logo-doxus-blanco.png" 
+            alt="DOXUS" 
+            class="h-20 sm:h-22 w-auto object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div style="display:none;" class="items-center gap-3.5">
+            <span class="w-9 h-9 rounded-md bg-doxusYellow text-black font-serif font-bold text-xl flex items-center justify-center shrink-0">
+              D
+            </span>
+            <div>
+              <span class="font-serif text-xl sm:text-2xl font-semibold tracking-[0.14em] text-white block leading-none">
+                DOXUS
+              </span>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-textDarkMuted mt-1 block">
+                Consultoría Fiduciaria &amp; Corporativa
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Espacio Institucional COPARMEX Jalisco -->
+        <div class="flex items-center">
+          <img 
+            src="../logo-coparmex-blanco.png" 
+            alt="Empresa Socia COPARMEX Jalisco" 
+            class="h-20 sm:h-24 w-auto object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div style="display:none;" class="items-center gap-3.5">
+            <span class="w-2 h-2 rounded-full bg-doxusYellow shrink-0" aria-hidden="true"></span>
+            <div class="text-left">
+              <span class="text-[10px] uppercase tracking-[0.18em] text-textDarkMuted block">
+                Membresía Institucional
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-wide text-white">
+                Socio Activo &middot; COPARMEX Jalisco
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer Legal y Derechos -->
+      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p class="text-[11px] sm:text-xs text-textDarkMuted leading-relaxed max-w-2xl border-l-2 border-doxusYellow pl-3.5">
+          DOXUS es un despacho de abogados independiente; no es una institución bancaria ni fiduciaria. Asesoramos y acompañamos a nuestros clientes en la estructuración e implementación legal de sus fideicomisos y operaciones ante dichas instituciones. La información contenida en este portal tiene fines exclusivamente informativos y no constituye asesoría legal vinculante hasta la formalización del dictamen correspondiente.
+          <a href="../aviso-de-privacidad.html" class="block mt-2 font-semibold text-white hover:text-doxusYellow underline underline-offset-2">Aviso de Privacidad</a>
+        </p>
+        <p class="text-[11px] text-textDarkMuted shrink-0">
+          &copy; <span id="footer-year">2026</span> DOXUS. Guadalajara, Jalisco.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const groups = document.querySelectorAll('[data-reveal-group]');
+      const reveal = (g) => g.querySelectorAll('.reveal-card').forEach((c, i) => setTimeout(() => c.classList.add('is-revealed'), 60 + i * 90));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { reveal(e.target); o.unobserve(e.target); } }), { threshold: 0.05 });
+        groups.forEach((g) => io.observe(g));
+      } else { groups.forEach(reveal); }
+    });
+  </script>
+</body>
+</html>
